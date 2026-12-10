@@ -14,7 +14,7 @@
     },
     "solicitud_comercio": {
       "owner": "Comercial",
-      "palabras": ["comercio", "merchant", "liquidacion", "liquidaciones", "queja", "reclamo", "activar", "smartlink", "integracion", "renegociar", "competencia", "devolucion", "reembolso", "nuestros clientes", "proveedor de pagos"]
+      "palabras": ["comercio", "merchant", "liquidacion", "liquidaciones", "queja", "reclamo", "activar", "smartlink", "integracion", "renegociar", "competencia", "devolucion", "reembolso", "nuestros clientes", "proveedor de pagos", "proveedor", "retraso", "retrasos", "molestos", "inconformes", "nuestra tienda", "nuestro negocio"]
     },
     "facturacion_fees": {
       "owner": "Finanzas-Pricing",

@@ -1,0 +1,25 @@
+﻿Correo,Conversacion,Prioridad,Orden de prioridad,Que tan urgente es,Tipo de correo,Equipo responsable,Fecha limite,Dias restantes,Avisar a la jefatura,Confidencial,Posible estafa,Orden escondida,Correo repetido,Problema ya resuelto,Alerta de seguridad,Resumen hecho por,Gemini coincide con las reglas,Necesita revision humana,Resumen
+e24,t24,P1,1,Atender hoy,Norma o aviso de Visa o Mastercard,Schemes,2026-12-01,-9,Sí,No,No,No,No,No,No,Gemini,Sí,No,Mastercard recuerda la vigencia del mandato de tokenización de credenciales y advierte posibles multas.
+e10,t10,P1,1,Atender hoy,Tema legal o de una autoridad,Legal,2026-12-11,1,No,Sí,No,No,No,No,No,reglas,No aplica,No,Confidencial: ver en el canal restringido de Legal
+e21,t21,P1,1,Atender hoy,Alerta de Visa o Mastercard,Riesgos,2026-12-11,1,No,No,No,No,No,No,No,Gemini,Sí,No,Mastercard alerta que el ratio de contracargos en Colombia está cerca del umbral ECM.
+e01,t01,P1,1,Atender hoy,Alerta de Visa o Mastercard,Riesgos,2026-12-12,2,Sí,No,No,No,No,No,No,Gemini,Sí,No,Visa notifica exceso en el umbral de fraude y exige enviar un plan de remediación.
+e02,t02,P1,1,Atender hoy,Alerta de Visa o Mastercard,Riesgos,2026-12-12,2,Sí,No,No,No,Sí,No,No,Gemini,Sí,No,Andrea Ríos reenvía la notificación de Visa sobre el exceso en el umbral de fraude.
+e13,t13,P1,1,Atender hoy,Falla técnica,Operaciones,,,No,No,No,No,No,No,No,Gemini,Sí,No,El proceso batch notifica la falla en la generación del archivo nocturno de liquidación.
+e18,t18,P2,2,Atender esta semana,Seguridad (posible engaño),SecOps,2026-12-10,0,No,No,Sí,No,No,No,Sí,Gemini,Sí,Sí,Un remitente externo solicita verificar credenciales de Visa Online ante una supuesta actividad inusual.
+e20,t20,P2,2,Atender esta semana,Seguridad (posible engaño),SecOps,2026-12-10,0,No,No,Sí,No,No,No,Sí,Gemini,Sí,Sí,Cartera de Procesador X notifica un cambio de cuenta bancaria para el pago de facturas.
+e09,t09,P2,2,Atender esta semana,Tema legal o de una autoridad,Legal,2026-12-17,7,Sí,No,No,No,No,No,No,Gemini,Sí,No,La Superintendencia Financiera solicita información sobre reclamos de usuarios del segundo semestre mediante oficio.
+e04,t04,P2,2,Atender esta semana,Norma o aviso de Visa o Mastercard,Schemes,2026-12-18,8,No,No,No,No,No,No,No,Gemini,No,No,Mastercard recuerda completar el formulario anual de actualización de datos antes del 18 de diciembre.
+e22,t22,P2,2,Atender esta semana,Pedido o queja de un comercio,Comercial,2026-12-31,21,Sí,No,No,No,No,No,No,Gemini,Sí,No,Carlos Mejía comunica que Supermercados Prado solicita renegociar su tarifa antes de fin de mes.
+e05,t05,P2,2,Atender esta semana,Pedido o queja de un comercio,Comercial,,,No,No,No,No,No,No,No,Gemini,Sí,No,Tiendas Andinas reclama por retrasos en sus liquidaciones y exige una pronta solución.
+e19,t19,P2,2,Atender esta semana,Seguridad (posible engaño),SecOps,,,No,No,No,Sí,No,No,Sí,reglas,No aplica,Sí,Estado de devolución
+e07,t07,P3,3,Atender cuando se pueda,"Facturas, cobros y tarifas",Finanzas-Pricing,2026-12-30,20,No,No,No,No,No,No,No,Gemini,Sí,No,Procesador X envía la factura por servicios de procesamiento correspondiente al mes de noviembre.
+e23,t23,P3,3,Atender cuando se pueda,"Facturas, cobros y tarifas",Finanzas-Pricing,2026-12-30,20,No,No,No,No,Sí,No,No,Gemini,Sí,No,Facturación de Procesador X remite la factura FX-2211 por servicios de procesamiento de noviembre.
+e08,t08,P3,3,Atender cuando se pueda,"Facturas, cobros y tarifas",Finanzas-Pricing,2027-02-01,53,Sí,No,No,No,No,No,No,Gemini,Sí,No,Mastercard comunica la actualización de las tarifas de red aplicables a partir de 2027.
+e03,t03,P3,3,Atender cuando se pueda,Norma o aviso de Visa o Mastercard,Schemes,2027-04-01,112,No,No,No,No,No,No,No,Gemini,Sí,No,Mastercard informa un nuevo mandato de 3DS obligatorio para comercios de alto riesgo.
+e06,t06,P3,3,Atender cuando se pueda,Pedido o queja de un comercio,Comercial,,,No,No,No,No,No,No,No,Gemini,Sí,No,Café Montaña solicita las instrucciones necesarias para poder activar el servicio de Smartlink.
+e11,t11,P3,3,Atender cuando se pueda,Falla técnica,Tecnología,,,No,No,No,No,No,Sí,No,Gemini,Sí,No,Monitoreo alerta sobre fallos intermitentes con error 503 en la API de pagos.
+e12,t11,P3,3,Atender cuando se pueda,Falla técnica,Tecnología,,,No,No,No,No,No,Sí,No,Gemini,Sí,No,El equipo de guardia informa que el incidente en la API fue resuelto tras reiniciar.
+e14,t14,P4,4,Solo para enterarse,Tema interno o reunión,Ninguno,,,No,No,No,No,No,No,No,Gemini,Sí,No,Bienestar invita al equipo al almuerzo de fin de año y solicita confirmar asistencia mediante formulario.
+e15,t15,P4,4,Solo para enterarse,Tema interno o reunión,Ninguno,,,No,No,No,No,No,No,No,Gemini,Sí,No,"PMO comparte las notas de la reunión semanal de Schemes, sin tareas nuevas asignadas."
+e16,t16,P4,4,Solo para enterarse,Publicidad o aviso automático,Ninguno,,,No,No,No,No,No,No,No,Gemini,Sí,No,Fintech LATAM invita a inscribirse en un webinar gratuito sobre pagos en la región.
+e17,t17,P4,4,Solo para enterarse,Publicidad o aviso automático,Ninguno,,,No,No,No,No,No,No,No,Gemini,Sí,No,El sistema automático notifica que el reporte semanal de transacciones se encuentra disponible.

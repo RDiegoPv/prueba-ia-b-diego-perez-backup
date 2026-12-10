@@ -1,10 +1,3 @@
-"""Extracción de fechas límite en español e inglés, incluidas las "suaves".
-
-Solo se toma como fecha límite una fecha que tenga una pista de plazo cerca
-("a más tardar", "plazo", "vence", "entra en vigor"...). Así una invitación a un
-almuerzo o una fecha histórica no se confunde con un vencimiento.
-Si hay varias fechas límite se usa la MÁS TEMPRANA (preferimos subir prioridad).
-"""
 import datetime as dt
 import re
 
@@ -22,8 +15,6 @@ DIAS = {
 }
 NUMEROS = {"un": 1, "uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6,
            "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "quince": 15, "veinte": 20, "treinta": 30}
-
-# Pistas de plazo que deben aparecer antes de la fecha (ventana de ~50 caracteres)
 PISTAS = re.compile(
     r"(a mas tardar|antes del?|plazo|vence|vencimiento|fecha limite|limite|hasta el|"
     r"deadline|due|no later than|by|entra en vigor|vigente desde|vigencia|effective|"
@@ -42,7 +33,7 @@ def _anio_probable(ref: dt.date, mes: int, dia: int):
         f = dt.date(ref.year, mes, dia)
     except ValueError:
         return None
-    if f < ref - dt.timedelta(days=180):  # "15 de enero" dicho en diciembre = año siguiente
+    if f < ref - dt.timedelta(days=180):
         f = f.replace(year=ref.year + 1)
     return f
 
@@ -61,7 +52,6 @@ def _num(txt: str) -> int:
 
 
 def _candidatos(t: str, ref: dt.date):
-    """Devuelve (fecha, inicio, fin, autocontenida). autocontenida=True si la expresión ya es un plazo."""
     out = []
 
     for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", t):
@@ -100,8 +90,6 @@ def _candidatos(t: str, ref: dt.date):
             f = None
         if f:
             out.append((f, m.start(), m.end(), False))
-
-    # "el viernes", "este viernes", "next friday" (si no viene ya con número de día)
     for m in re.finditer(rf"\b(?:el |este |proximo |next |this )?({DIA_RE})\b(?! \d)", t):
         delta = (DIAS[m[1]] - ref.weekday()) % 7
         if "proximo" in m[0] or "next" in m[0]:
@@ -144,14 +132,12 @@ def _candidatos(t: str, ref: dt.date):
 
 
 def extraer_fecha_limite(texto: str, ref: dt.date):
-    """Devuelve (fecha_limite | None, evidencia | None)."""
     t = normalizar(texto)
     elegidas = []
     for fecha, ini, fin, auto in _candidatos(t, ref):
         ventana = t[max(0, ini - 55):ini]
         if auto or PISTAS.search(ventana) or PISTAS.search(t[ini:fin]):
-            evidencia = t[max(0, ini - 40):fin].strip()
-            elegidas.append((fecha, evidencia))
+            elegidas.append((fecha, t[ini:fin].strip()))
     if not elegidas:
         return None, None
     elegidas.sort(key=lambda x: x[0])

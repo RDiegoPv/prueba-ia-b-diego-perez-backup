@@ -1,20 +1,10 @@
-"""Clasificador y priorizador de tickets por correo — Prueba IA Schemes, Pista B.
-
-Uso:
-    python run.py --input data/correos.jsonl --profile data/perfil_empresa.json --output output/
-
-Opciones:
-    --rules config/reglas.json   reglas editables sin tocar código
-    --labels data/etiquetas_dev.csv   mini-evaluación (si no se pasa, se busca junto al input)
-    --no-ia                      no llamar a Gemini (solo reglas, 100 % reproducible)
-    --max-llamadas 40            tope de llamadas a la IA por corrida (costos / cuota gratuita)
-"""
 import argparse
 import json
 import os
 import sys
 
 from triage.clasificador import Clasificador
+from triage.explicar import NOMBRE_PRIORIDAD, explicacion_simple, fecha_larga
 from triage.llm import ClienteIA
 from triage import reportes
 
@@ -29,12 +19,13 @@ ALIAS = {
     "confidential": ["confidential", "confidencial", "is_confidential"],
 }
 
+SENSIBLES = {"confidential", "prompt_injection", "suspicious"}
+
 
 def cargar_env(ruta=".env"):
-    """Carga un .env simple (CLAVE=valor) si existe, sin pisar variables ya definidas."""
     if not os.path.exists(ruta):
         return
-    with open(ruta, encoding="utf-8") as f:
+    with open(ruta, encoding="utf-8-sig") as f:
         for linea in f:
             linea = linea.strip()
             if linea and not linea.startswith("#") and "=" in linea:
@@ -42,7 +33,7 @@ def cargar_env(ruta=".env"):
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-def normalizar_correo(crudo: dict, n: int) -> dict:
+def normalizar_correo(crudo, n):
     c = {}
     bajo = {str(k).lower(): v for k, v in crudo.items()}
     for campo, nombres in ALIAS.items():
@@ -50,7 +41,7 @@ def normalizar_correo(crudo: dict, n: int) -> dict:
             if nombre in bajo and bajo[nombre] not in (None, ""):
                 c[campo] = bajo[nombre]
                 break
-    for campo in ("from", "to"):  # admite {"name":..., "email":...} o listas
+    for campo in ("from", "to"):
         v = c.get(campo)
         if isinstance(v, dict):
             c[campo] = v.get("email") or v.get("address") or ""
@@ -65,7 +56,7 @@ def normalizar_correo(crudo: dict, n: int) -> dict:
     return c
 
 
-def leer_correos(ruta: str) -> list:
+def leer_correos(ruta):
     with open(ruta, encoding="utf-8-sig") as f:
         contenido = f.read().strip()
     if contenido.startswith("["):
@@ -77,7 +68,7 @@ def leer_correos(ruta: str) -> list:
                 try:
                     crudos.append(json.loads(linea))
                 except ValueError as e:
-                    print(f"  ! línea {i} ignorada (JSON inválido): {e}", file=sys.stderr)
+                    print(f"  Línea {i} ignorada porque no es JSON válido: {e}", file=sys.stderr)
     return [normalizar_correo(c, i) for i, c in enumerate(crudos, 1)]
 
 
@@ -89,7 +80,7 @@ def main():
     ap.add_argument("--rules", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "reglas.json"))
     ap.add_argument("--labels", default=None, help="CSV de etiquetas para la mini-evaluación")
     ap.add_argument("--no-ia", action="store_true", help="no usar Gemini; solo reglas")
-    ap.add_argument("--max-llamadas", type=int, default=40)
+    ap.add_argument("--max-llamadas", type=int, default=20)
     args = ap.parse_args()
 
     cargar_env()
@@ -104,38 +95,22 @@ def main():
 
     clf = Clasificador(reglas, perfil)
     ia = ClienteIA(os.path.join(args.output, ".cache_ia.json"), args.max_llamadas, desactivar=args.no_ia)
-    print(f"Leídos {len(correos)} correos · fecha de referencia {clf.ref} · {ia.estado()}")
+    print(f"Leídos {len(correos)} correos. Fecha de referencia: {clf.ref}.")
 
-    tickets = []
-    for c in correos:
-        t = clf.clasificar(c)
-        sugerencia = None
-        # Confidenciales e inyecciones NO salen hacia un servicio externo.
-        if not set(t["flags"]) & {"confidential", "prompt_injection"}:
-            sugerencia = ia.analizar(c, t["_cuerpo_limpio"])
-            if sugerencia and t["source"] == "reglas" and t["confidence"] == "baja":
-                t = clf.clasificar(c, sugerencia)
-        if sugerencia and sugerencia.get("injection_attempt") and "prompt_injection" not in t["flags"]:
-            t["flags"] += ["prompt_injection", "verify_before_acting"]
-            t["rationale"] += "; la IA detectó un intento de dar instrucciones (revisar)"
-        if sugerencia and sugerencia.get("summary"):
-            t["summary"] = sugerencia["summary"]
-            t["source"] = "reglas+ia" if t["source"] == "reglas" else t["source"]
-        elif "confidential" in t["flags"]:
-            t["summary"] = f"Asunto confidencial para {t['owner_team']} (contenido no procesado por IA)"
-        else:
-            t["summary"] = t["_asunto_limpio"][:140]
-        tickets.append(t)
-
-    clf.marcar_duplicados(correos, tickets)
-    clf.resolver_hilos(correos, tickets)
+    tickets = procesar(correos, clf, ia)
+    resumen = resumen_del_dia(tickets, ia, clf.ref)
     ia.guardar_cache()
+    info_ia = estadisticas_ia(tickets, ia)
 
     salidas = [
         reportes.escribir_tickets(tickets, args.output),
-        reportes.escribir_cola(tickets, args.output, clf.ref, ia.estado()),
+        reportes.escribir_cola(tickets, args.output, clf.ref, info_ia),
         reportes.escribir_borradores(tickets, args.output),
-        reportes.escribir_tablero(tickets, args.output, clf.ref, ia.estado()),
+        reportes.escribir_tablero(tickets, args.output, clf.ref, info_ia, resumen),
+        reportes.escribir_csv(tickets, args.output, clf.ref),
+        reportes.escribir_excel(tickets, args.output, clf.ref, info_ia, resumen),
+        reportes.escribir_powerbi(tickets, args.output, clf.ref),
+        reportes.escribir_reporte_ejecutivo(tickets, args.output, clf.ref, info_ia, resumen),
     ]
     etiquetas = args.labels or os.path.join(os.path.dirname(os.path.abspath(args.input)), "etiquetas_dev.csv")
     if os.path.exists(etiquetas):
@@ -145,9 +120,134 @@ def main():
 
     conteo = {p: sum(1 for t in tickets if t["priority"] == p) for p in ("P1", "P2", "P3", "P4")}
     print("Prioridades: " + ", ".join(f"{p}={n}" for p, n in conteo.items()))
-    print(ia.estado())
-    for s in salidas:
-        print(f"  → {s}")
+    print("Inteligencia artificial: " + info_ia["estado"])
+    if info_ia["analizados"]:
+        print(f"  Correos resumidos por Gemini: {info_ia['analizados']}. "
+              f"Gemini y las reglas coinciden en la categoría en {info_ia['coinciden']} de {info_ia['comparados']}.")
+    print("Archivos generados:")
+    for s in [x for x in salidas if x]:
+        print(f"  {s}")
+
+
+def procesar(correos, clf, ia):
+    primeros = [clf.clasificar(c) for c in correos]
+    pedidos = [(c["id"], c, t["_cuerpo_limpio"]) for c, t in zip(correos, primeros)
+               if not set(t["flags"]) & {"confidential", "prompt_injection"}]
+    sugerencias = ia.analizar_lote(pedidos)
+
+    tickets = []
+    for c, t in zip(correos, primeros):
+        sugerencia = sugerencias.get(c["id"])
+        categoria_reglas = t["category"]
+        decidio_ia = False
+        if sugerencia and t["source"] == "reglas" and t["confidence"] == "baja":
+            t = clf.clasificar(c, sugerencia)
+            decidio_ia = t["source"] == "ia"
+        if sugerencia and sugerencia.get("injection_attempt") and "prompt_injection" not in t["flags"]:
+            t["flags"] += ["prompt_injection", "verify_before_acting"]
+            t["needs_human_review"] = True
+            t["rationale"] += "; la IA detectó que el correo intenta darle órdenes (revisar)"
+
+        t["ai_used"] = bool(sugerencia)
+        t["ai_category"] = (sugerencia or {}).get("category")
+        t["ai_agrees"] = None if decidio_ia or not t["ai_category"] else t["ai_category"] == categoria_reglas
+        t["ai_decided_category"] = decidio_ia
+        t["ai_next_step"] = (sugerencia or {}).get("next_step") or None
+        if sugerencia and sugerencia.get("summary"):
+            t["summary"] = sugerencia["summary"]
+            t["summary_source"] = "Gemini"
+            if t["source"] == "reglas":
+                t["source"] = "reglas+ia"
+        elif "confidential" in t["flags"]:
+            t["summary"] = f"Asunto confidencial para {t['owner_team']} (no se envió a la IA)"
+            t["summary_source"] = "reglas"
+        else:
+            t["summary"] = t["_asunto_limpio"][:140]
+            t["summary_source"] = "reglas"
+        t["_correo"] = c
+        tickets.append(t)
+
+    clf.marcar_duplicados(correos, tickets)
+    clf.resolver_hilos(correos, tickets)
+
+    candidatos = [t for t in tickets if necesita_borrador(t)]
+    textos = ia.borradores_lote([{"id": t["id"], "equipo": t["owner_team"], "fecha": fecha_para_borrador(t, clf.ref),
+                                  "asunto": t["_correo"]["subject"], "cuerpo": t["_cuerpo_limpio"]} for t in candidatos])
+    for t in tickets:
+        t["simple_explanation"] = explicacion_simple(t, clf.ref)
+        t["_borrador"], t["_borrador_fuente"] = (None, None)
+        if necesita_borrador(t):
+            t["_borrador"], t["_borrador_fuente"] = (textos[t["id"]], "Gemini") if textos.get(t["id"]) else plantilla(t)
+        if "confidential" in t["flags"]:
+            t["evidence"] = [{"claim": e["claim"], "quote": "[contenido confidencial omitido]"} for e in t["evidence"]]
+    return tickets
+
+
+def fecha_para_borrador(t, ref):
+    if not t["deadline"]:
+        return None
+    if t["deadline"] < ref.isoformat():
+        return f"ya venció, era el {fecha_larga(t['deadline'])}"
+    return fecha_larga(t["deadline"])
+
+
+def necesita_borrador(t):
+    return t["priority"] == "P1" and not t["duplicate_of"] and not set(t["flags"]) & SENSIBLES and not t.get("_hilo_resuelto")
+
+
+def plantilla(t):
+    texto = reportes.PLANTILLAS.get(t["category"])
+    if not texto:
+        return None, None
+    marca = "Mastercard" if "mastercard" in t["_remitente"] else "Visa" if "visa" in t["_remitente"] else "la marca"
+    return texto.format(marca=marca, equipo=t["owner_team"],
+                        fecha=fecha_larga(t["deadline"]) or "la fecha acordada"), "plantilla"
+
+def resumen_del_dia(tickets, ia, ref):
+    unicos = [t for t in tickets if not t["duplicate_of"]]
+    lineas = []
+    for t in sorted(unicos, key=reportes.orden_cola):
+        if "confidential" in t["flags"]:
+            continue
+        partes = [NOMBRE_PRIORIDAD[t["priority"]], t["owner_team"], t["summary"]]
+        if t["deadline"]:
+            partes.append(f"vence {fecha_larga(t['deadline'])}")
+        if t["escalate_to_direction"]:
+            partes.append("menciona multas o tarifas")
+        if set(t["flags"]) & {"suspicious", "prompt_injection"}:
+            partes.append("posible engaño")
+        if t.get("_hilo_resuelto"):
+            partes.append("ya resuelto")
+        lineas.append(" | ".join(partes))
+    texto = ia.resumen_del_dia([f"Fecha de hoy: {fecha_larga(ref)}"] + lineas)
+    if texto:
+        return {"texto": texto, "fuente": "Gemini"}
+
+    hoy = [t for t in unicos if t["priority"] == "P1"]
+    semana = [t for t in unicos if t["priority"] == "P2"]
+    seguridad = [t for t in tickets if set(t["flags"]) & {"suspicious", "prompt_injection"}]
+    dinero = [t for t in unicos if t["escalate_to_direction"] and t["priority"] in ("P1", "P2")]
+    equipos = sorted({t["owner_team"] for t in hoy})
+    texto = (f"Llegaron {len(tickets)} correos. Hay {len(hoy)} para atender hoy, sobre todo de "
+             f"{', '.join(equipos) or 'ningún equipo'}, y {len(semana)} para esta semana. "
+             f"{len(dinero)} hablan de multas o tarifas y la jefatura debe conocerlos. "
+             f"Se detectaron {len(seguridad)} posibles engaños que no se deben atender sin verificar. "
+             f"El resto puede esperar.")
+    return {"texto": texto, "fuente": "reglas"}
+
+
+def estadisticas_ia(tickets, ia):
+    comparados = [t for t in tickets if t["ai_agrees"] is not None]
+    return {
+        "estado": ia.estado(),
+        "activa": ia.usada,
+        "modelo": ia.modelo if ia.usada else None,
+        "analizados": sum(1 for t in tickets if t["ai_used"]),
+        "comparados": len(comparados),
+        "coinciden": sum(1 for t in comparados if t["ai_agrees"]),
+        "protegidos": sum(1 for t in tickets if set(t["flags"]) & {"confidential", "prompt_injection"}),
+        "borradores_ia": sum(1 for t in tickets if t.get("_borrador_fuente") == "Gemini"),
+    }
 
 
 if __name__ == "__main__":

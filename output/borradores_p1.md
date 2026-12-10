@@ -1,20 +1,28 @@
-# Borradores de respuesta para P1
+# Borradores de respuesta para los correos de prioridad P1
 
-Plantillas para revisar y editar antes de enviar. No se generan para correos sospechosos, con inyección, confidenciales o duplicados.
+Son propuestas para revisar y editar antes de enviar. No se escriben para correos sospechosos, con órdenes escondidas, confidenciales, repetidos o ya resueltos.
 
-## e24 — Mandato vigente: tokenización de credenciales almacenadas
+## Correo e24: Mandato vigente: tokenización de credenciales almacenadas
 
-> Hola: confirmamos recepción del mandato. Schemes está validando el estado de cumplimiento y responderemos antes de 2026-12-01.
+Equipo que responde: Schemes. Escrito por Gemini.
 
-## e21 — Alerta temprana: ratio de contracargos cerca del umbral
+> Estimado equipo, confirmamos la recepción de su recordatorio sobre el mandato de tokenización de credenciales almacenadas. Dado que la fecha límite ya venció, estamos atendiendo este tema con máxima prioridad. Saludos cordiales, equipo de Schemes.
 
-> Hola equipo de Mastercard: confirmamos recepción del aviso. Riesgos ya está preparando el plan solicitado y lo enviaremos antes de 2026-12-11. Quedamos atentos.
+## Correo e21: Alerta temprana: ratio de contracargos cerca del umbral
 
-## e01 — Visa Fraud Monitoring Program - Lumina Pay identificado
+Equipo que responde: Riesgos. Escrito por Gemini.
 
-> Hola equipo de Visa: confirmamos recepción del aviso. Riesgos ya está preparando el plan solicitado y lo enviaremos antes de 2026-12-12. Quedamos atentos.
+> Estimado equipo, confirmamos la recepción de su alerta sobre el ratio de contracargos en Colombia. Estamos trabajando en la revisión de los comercios con más disputas antes de que termine la semana, tal como solicitaron. Atentamente, equipo de Riesgos.
 
-## e13 — Falla en generación de archivo de liquidación
+## Correo e01: Visa Fraud Monitoring Program - Lumina Pay identificado
 
-> Equipo: incidente en atención. Operaciones lo está gestionando; próxima actualización en 30 minutos.
+Equipo que responde: Riesgos. Escrito por Gemini.
+
+> Estimado equipo, confirmamos la recepción de su mensaje sobre el Visa Fraud Monitoring Program y el plan de remediación. Estamos trabajando en ello para responder a más tardar el 12 de diciembre de 2026. Atentamente, equipo de Riesgos.
+
+## Correo e13: Falla en generación de archivo de liquidación
+
+Equipo que responde: Operaciones. Escrito por Gemini.
+
+> Estimado equipo, confirmamos que hemos recibido su correo sobre la falla en la generación del archivo de liquidación en producción. Ya nos encontramos trabajando en la revisión y atención del caso. Saludos cordiales, equipo de Operaciones.
 

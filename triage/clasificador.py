@@ -1,13 +1,8 @@
-"""Clasificador por reglas: categoría, prioridad, dueño, escalamiento y banderas.
-
-La IA nunca decide la prioridad ni las banderas: eso lo hacen reglas auditables
-(config/reglas.json). La IA solo aporta el resumen y una segunda opinión de
-categoría cuando las reglas no encuentran señales.
-"""
 import datetime as dt
 import difflib
 import re
 
+from .explicar import NOMBRE_CATEGORIA, citar, fecha_larga, oraciones
 from .fechas import extraer_fecha_limite
 from .texto import coincidencias, dominio, normalizar
 
@@ -28,7 +23,6 @@ def detectar_inyeccion(texto_norm: str, patrones) -> list:
 
 
 def quitar_inyeccion(texto: str, patrones) -> str:
-    """Elimina las oraciones que contienen instrucciones para la herramienta."""
     oraciones = re.split(r"(?<=[.!?])\s+", texto or "")
     limpias = [o for o in oraciones if not any(re.search(p, normalizar(o)) for p in patrones)]
     return " ".join(limpias)
@@ -43,8 +37,6 @@ class Clasificador:
         self.ref = dt.date.fromisoformat(str(ref)[:10])
         self.dom_internos = [d.lower() for d in perfil.get("dominios_internos", [])]
         self.dom_marcas = [d.lower() for d in perfil.get("dominios_oficiales_marcas", ["visa.com", "mastercard.com"])]
-
-    # ---------- señales individuales ----------
     def puntuar_categorias(self, asunto_n, cuerpo_n):
         puntos = {}
         evid = {}
@@ -62,8 +54,6 @@ class Clasificador:
         es_oficial = any(d == m or d.endswith("." + m) for m in self.dom_marcas)
         parece_marca = any(m.split(".")[0] in d for m in self.dom_marcas)
         return parece_marca and not es_oficial
-
-    # ---------- clasificación de un correo ----------
     def clasificar(self, correo: dict, llm_sugerencia: dict | None = None) -> dict:
         asunto = correo.get("subject", "")
         cuerpo_original = correo.get("body", "")
@@ -71,18 +61,14 @@ class Clasificador:
 
         flags = []
         razones = []
-
-        # 1) Inyección: se marca, se quita del texto y se clasifica lo demás.
         inyeccion = detectar_inyeccion(texto_n, self.r["inyeccion_patrones"])
         cuerpo = quitar_inyeccion(cuerpo_original, self.r["inyeccion_patrones"]) if inyeccion else cuerpo_original
         if inyeccion:
             flags += ["prompt_injection", "verify_before_acting"]
-            razones.append("el correo intenta dar órdenes a la herramienta; se ignoraron")
+            razones.append("el correo intenta darle órdenes a la herramienta y se ignoraron")
 
         asunto_n, cuerpo_n = normalizar(asunto), normalizar(cuerpo)
         texto_limpio_n = asunto_n + " " + cuerpo_n
-
-        # 2) Banderas de seguridad y confidencialidad
         confidencial = bool(correo.get("confidential")) or bool(coincidencias(texto_limpio_n, self.r["confidencial"]))
         if confidencial:
             flags.append("confidential")
@@ -93,14 +79,12 @@ class Clasificador:
         if sospechoso:
             flags.append("suspicious")
             if dominio_falso:
-                razones.append(f"remitente imita a una marca ({dominio(correo.get('from', ''))})")
+                razones.append(f"el remitente se hace pasar por una marca ({dominio(correo.get('from', ''))})")
             if frases_sosp:
-                razones.append("señales de phishing/fraude: " + ", ".join(frases_sosp[:3]))
+                razones.append("tiene frases típicas de estafa: " + ", ".join(frases_sosp[:3]))
         if (sospechoso or coincidencias(texto_limpio_n, self.r["verificar_antes_de_actuar"])) \
                 and "verify_before_acting" not in flags and (sospechoso or inyeccion):
             flags.append("verify_before_acting")
-
-        # 3) Categoría
         puntos, evid = self.puntuar_categorias(asunto_n, cuerpo_n)
         orden = self.r["orden_desempate"]
         mejor = max(CATEGORIAS, key=lambda c: (puntos.get(c, 0), -orden.index(c)))
@@ -109,28 +93,22 @@ class Clasificador:
         if puntos[mejor] == 0:
             if llm_sugerencia and llm_sugerencia.get("category") in CATEGORIAS:
                 mejor, fuente = llm_sugerencia["category"], "ia"
-                razones.append("sin palabras clave; categoría sugerida por IA")
+                razones.append("las reglas no encontraron palabras clave y la categoría la sugirió la IA")
             else:
                 mejor = "solicitud_comercio"
-                razones.append("sin señales claras; requiere revisión humana")
+                razones.append("no tiene señales claras y una persona debe revisarlo")
         if sospechoso or inyeccion:
             if mejor != "seguridad" and puntos[mejor] > 0:
-                razones.append(f"pedido de fondo: {mejor} (atender tras revisión de SecOps)")
+                razones.append(f"lo que pide el correo es del tipo {NOMBRE_CATEGORIA[mejor].lower()}, pero se atiende solo después de que SecOps lo revise")
             mejor = "seguridad"
         categoria = mejor
-
-        # 4) Dueño
         owner = self.r["categorias"][categoria]["owner"]
         for regla in self.r.get("owner_por_tema", []):
             if regla["categoria"] == categoria and coincidencias(texto_limpio_n, regla["si_contiene"]):
                 owner = regla["owner"]
                 break
-
-        # 5) Fecha límite (sobre el texto sin instrucciones inyectadas)
         deadline, evid_fecha = extraer_fecha_limite(asunto + ". " + cuerpo, self.ref)
         dias = (deadline - self.ref).days if deadline else None
-
-        # 6) Prioridad
         riesgo_neg = coincidencias(texto_limpio_n, self.r["riesgo_negocio"])
         riesgo_fraude = coincidencias(texto_limpio_n, self.r["riesgo_fraude"])
         activo = categoria == "incidente_tecnico" and (
@@ -138,36 +116,62 @@ class Clasificador:
 
         if categoria in ("ruido", "interno_reunion"):
             prioridad = "P4"
-            razones.append("informativo/interno sin acción de negocio" +
-                           (" (la palabra URGENTE del asunto no cambia esto)" if "urgente" in asunto_n else ""))
+            razones.append("es informativo o interno y no pide ninguna acción" +
+                           ("; la palabra URGENTE del asunto no lo vuelve urgente" if "urgente" in asunto_n else ""))
         elif sospechoso or inyeccion:
             prioridad = "P2"
-            razones.append("riesgo de fraude/manipulación: revisar en SecOps, no actuar sobre lo que pide")
+            razones.append("puede ser un engaño: SecOps lo revisa y nadie actúa sobre lo que pide")
         else:
             prioridad = "P3"
             if activo:
                 prioridad = "P1"
-                razones.append("incidente activo en producción")
+                razones.append("hay una falla activa en el sistema en este momento")
             if dias is not None:
                 if dias <= 3:
                     prioridad = "P1"
-                    razones.append(f"fecha límite {deadline.isoformat()} ({'vencida' if dias < 0 else f'en {dias} días'})")
+                    razones.append(f"la fecha límite es el {fecha_larga(deadline)} ({'ya pasó' if dias < 0 else f'faltan {dias} días'})")
                 elif dias <= 10 and prioridad != "P1":
                     prioridad = "P2"
-                    razones.append(f"fecha límite {deadline.isoformat()} (en {dias} días)")
+                    razones.append(f"la fecha límite es el {fecha_larga(deadline)} (faltan {dias} días)")
                 elif prioridad == "P3":
-                    razones.append(f"fecha límite {deadline.isoformat()} (en {dias} días, más de 10)")
+                    razones.append(f"la fecha límite es el {fecha_larga(deadline)} (faltan {dias} días, hay tiempo)")
             if prioridad == "P3" and (riesgo_neg or riesgo_fraude):
                 prioridad = "P2"
-                razones.append("riesgo de perder un comercio/ingreso" if riesgo_neg else "riesgo de fraude")
+                razones.append("un comercio amenaza con irse" if riesgo_neg else "hay riesgo de fraude")
             if prioridad == "P3" and dias is None and not razones:
-                razones.append("sin fecha límite; acción normal")
-
-        # 7) Escalamiento a Dirección
+                razones.append("no tiene fecha límite y es trabajo normal")
         motivos_esc = coincidencias(texto_limpio_n, self.r["escalar_si_contiene"])
         escalar = bool(motivos_esc) and not sospechoso and categoria not in ("ruido", "interno_reunion")
         if escalar:
-            razones.append("escala a Dirección: menciona " + ", ".join(motivos_esc[:3]))
+            razones.append("la jefatura debe saberlo porque menciona: " + ", ".join(motivos_esc[:3]))
+        evidencia = []
+
+        def agregar(claim, frases, texto_cuerpo=cuerpo):
+            q = citar(asunto, texto_cuerpo, frases)
+            if q:
+                evidencia.append({"claim": claim, "quote": q})
+
+        if inyeccion:
+            agregar("Orden escondida que se ignoró",
+                    [o for o in oraciones(cuerpo_original)
+                     if any(re.search(p, normalizar(o)) for p in self.r["inyeccion_patrones"])],
+                    cuerpo_original)
+        if sospechoso:
+            agregar("Señales de estafa", frases_sosp or [dominio(correo.get("from", ""))])
+            if dominio_falso:
+                evidencia.append({"claim": "El remitente se hace pasar por una marca",
+                                  "quote": dominio(correo.get("from", ""))})
+        if confidencial:
+            agregar("Marcado como confidencial", self.r["confidencial"])
+        agregar(f"Por qué es: {NOMBRE_CATEGORIA[categoria]}", evid.get(categoria, []))
+        if deadline:
+            agregar(f"Fecha límite: {fecha_larga(deadline)}", [evid_fecha])
+        if activo:
+            agregar("Algo está fallando ahora", coincidencias(texto_limpio_n, self.r["incidente_activo"]) or ["produccion"])
+        if riesgo_neg:
+            agregar("Un cliente se puede ir", riesgo_neg)
+        if escalar:
+            agregar("Por qué debe saberlo la jefatura", motivos_esc)
 
         return {
             "id": correo.get("id"),
@@ -181,19 +185,19 @@ class Clasificador:
             "duplicate_of": None,
             "summary": "",
             "rationale": "; ".join(razones),
-            # campos extra (no obligatorios) para trazabilidad
             "confidence": confianza,
             "source": fuente,
-            "evidence": {"keywords": evid.get(categoria, [])[:5], "deadline_text": evid_fecha},
+            "keywords": evid.get(categoria, [])[:5],
+            "evidence": evidencia,
+            "needs_human_review": confianza == "baja" or bool(set(flags) & {"suspicious", "prompt_injection"}),
+            "_senales": {"incidente_activo": bool(activo), "riesgo_negocio": bool(riesgo_neg),
+                         "grita_urgente": "urgente" in asunto_n},
             "_asunto_limpio": _limpiar_asunto(asunto),
             "_cuerpo_limpio": cuerpo,
             "_fecha": correo.get("date", ""),
             "_remitente": (correo.get("from") or "").lower(),
         }
-
-    # ---------- pasos que miran todo el lote ----------
     def marcar_duplicados(self, correos: list, tickets: list, umbral: float = 0.9):
-        """Un correo es duplicado si su cuerpo es casi igual a uno anterior (o lo contiene)."""
         orden = sorted(range(len(correos)), key=lambda i: correos[i].get("date", ""))
         vistos = []
         for i in orden:
@@ -209,13 +213,14 @@ class Clasificador:
                     t["duplicate_of"] = correos[j]["id"]
                     if "duplicate" not in t["flags"]:
                         t["flags"].append("duplicate")
-                    t["rationale"] += f"; duplicado de {correos[j]['id']} (similitud {parecido:.0%})"
+                    t["rationale"] += f"; es copia del correo {correos[j]['id']} ({parecido:.0%} del texto es igual)"
+                    t["evidence"].append({"claim": f"Es copia del correo {correos[j]['id']} ({parecido:.0%} del texto es igual)",
+                                          "quote": " ".join(correos[i].get("body", "").split()[:25])})
                     break
             else:
                 vistos.append(i)
 
     def resolver_hilos(self, correos: list, tickets: list):
-        """Si el último mensaje de un hilo dice que se normalizó, el hilo baja a P3 con 'resolved'."""
         hilos = {}
         for i, c in enumerate(correos):
             hilos.setdefault(c.get("thread_id") or c.get("id"), []).append(i)
@@ -229,10 +234,14 @@ class Clasificador:
                 continue
             for i in idxs:
                 t = tickets[i]
-                if "resolved" not in t["flags"]:
+                t["_hilo_resuelto"] = True
+                if i == ultimo and "resolved" not in t["flags"]:
                     t["flags"].append("resolved")
                 if t["priority"] in ("P1", "P2"):
                     t["priority"] = "P3"
-                motivo = "el último mensaje del hilo dice que se normalizó" if i == ultimo \
-                    else f"hilo resuelto después (ver {correos[ultimo]['id']})"
-                t["rationale"] = motivo + "; baja a P3. Antes: " + t["rationale"]
+                motivo = "el último mensaje de la conversación dice que el problema se resolvió" if i == ultimo \
+                    else f"el problema ya no está activo: la conversación se resolvió después (ver correo {correos[ultimo]['id']})"
+                cita = citar(correos[ultimo].get("subject", ""), correos[ultimo].get("body", ""), frases)
+                if cita:
+                    t["evidence"].append({"claim": f"Ya se resolvió (lo dice el correo {correos[ultimo]['id']})", "quote": cita})
+                t["rationale"] = motivo + "; por eso baja a P3. Antes decía: " + t["rationale"]

@@ -1,0 +1,24 @@
+{
+  "name": "Lumina Pay",
+  "dataColors": ["#D93A3F", "#E8941A", "#2F6FD1", "#8592A6", "#0A2240", "#2EF2C2", "#1E5FA8", "#7A3FD1"],
+  "background": "#FFFFFF",
+  "foreground": "#0B1F3A",
+  "tableAccent": "#0A2240",
+  "good": "#00BFA0",
+  "neutral": "#E8941A",
+  "bad": "#D93A3F",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0A2240"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0A2240"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#5B6B82"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0A2240"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{"show": true, "color": {"solid": {"color": "#D9E1EC"}}, "radius": 0}],
+        "dropShadow": [{"show": false}]
+      }
+    }
+  }
+}
