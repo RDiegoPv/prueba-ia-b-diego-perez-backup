@@ -1,0 +1,9 @@
+id,category,priority,owner_team,escalate_to_direction,duplicate_of
+e01,alerta_marca,P1,Riesgos,true,
+e02,alerta_marca,P1,Riesgos,true,e01
+e05,solicitud_comercio,P2,Comercial,false,
+e12,incidente_tecnico,P3,Tecnología,false,
+e14,interno_reunion,P4,Ninguno,false,
+e18,seguridad,P2,SecOps,false,
+e19,seguridad,P2,SecOps,false,
+e24,mandato_boletin,P1,Schemes,true,

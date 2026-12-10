@@ -1,0 +1,8 @@
+# Llaves y correos reales: nunca al repositorio
+.env
+privado/
+*.mbox
+*.eml
+output/.cache_ia.json
+__pycache__/
+*.pyc

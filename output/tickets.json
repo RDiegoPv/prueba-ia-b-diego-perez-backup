@@ -1,0 +1,576 @@
+[
+  {
+    "id": "e01",
+    "thread_id": "t01",
+    "category": "alerta_marca",
+    "priority": "P1",
+    "owner_team": "Riesgos",
+    "deadline": "2026-12-12",
+    "escalate_to_direction": true,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Visa Fraud Monitoring Program - Lumina Pay identificado",
+    "rationale": "fecha límite 2026-12-12 (en 2 días); escala a Dirección: menciona penalizacion",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "fraud monitoring",
+        "monitoring program",
+        "programa de monitoreo",
+        "ratio de fraude",
+        "umbral"
+      ],
+      "deadline_text": "un plan de remediacion a mas tardar el 12 de diciembre de 2026"
+    }
+  },
+  {
+    "id": "e02",
+    "thread_id": "t02",
+    "category": "alerta_marca",
+    "priority": "P1",
+    "owner_team": "Riesgos",
+    "deadline": "2026-12-12",
+    "escalate_to_direction": true,
+    "flags": [
+      "duplicate"
+    ],
+    "duplicate_of": "e01",
+    "summary": "Visa Fraud Monitoring Program - Lumina Pay identificado",
+    "rationale": "fecha límite 2026-12-12 (en 2 días); escala a Dirección: menciona penalizacion; duplicado de e01 (similitud 94%)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "fraud monitoring",
+        "monitoring program",
+        "programa de monitoreo",
+        "ratio de fraude",
+        "umbral"
+      ],
+      "deadline_text": "un plan de remediacion a mas tardar el 12 de diciembre de 2026"
+    }
+  },
+  {
+    "id": "e03",
+    "thread_id": "t03",
+    "category": "mandato_boletin",
+    "priority": "P3",
+    "owner_team": "Schemes",
+    "deadline": "2027-04-01",
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Mastercard Bulletin: nuevo requisito de 3DS para comercios de alto riesgo",
+    "rationale": "fecha límite 2027-04-01 (en 112 días, más de 10)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "3ds",
+        "boletin",
+        "bulletin",
+        "entra en vigor",
+        "mandato"
+      ],
+      "deadline_text": "cc 5967. el requisito entra en vigor el 1 de abril de 2027"
+    }
+  },
+  {
+    "id": "e04",
+    "thread_id": "t04",
+    "category": "mandato_boletin",
+    "priority": "P2",
+    "owner_team": "Schemes",
+    "deadline": "2026-12-18",
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Recordatorio de cumplimiento: actualización de datos de adquirente",
+    "rationale": "fecha límite 2026-12-18 (en 8 días)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "licenciatarios",
+        "recordatorio de cumplimiento"
+      ],
+      "deadline_text": "irente debe completarse a mas tardar el 18 de diciembre"
+    }
+  },
+  {
+    "id": "e05",
+    "thread_id": "t05",
+    "category": "solicitud_comercio",
+    "priority": "P2",
+    "owner_team": "Comercial",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Liquidaciones retrasadas - estamos evaluando cambiar de proveedor",
+    "rationale": "riesgo de perder un comercio/ingreso",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "liquidacion",
+        "liquidaciones"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e06",
+    "thread_id": "t06",
+    "category": "solicitud_comercio",
+    "priority": "P3",
+    "owner_team": "Comercial",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Consulta: cómo activar Smartlink",
+    "rationale": "sin fecha límite; acción normal",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "activar",
+        "comercio",
+        "nuestros clientes",
+        "smartlink"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e07",
+    "thread_id": "t07",
+    "category": "facturacion_fees",
+    "priority": "P3",
+    "owner_team": "Finanzas-Pricing",
+    "deadline": "2026-12-30",
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Factura FX-2211 servicios de procesamiento noviembre",
+    "rationale": "fecha límite 2026-12-30 (en 20 días, más de 10)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "conciliacion",
+        "factura"
+      ],
+      "deadline_text": "oviembre. la fecha de vencimiento es el 30 de diciembre de 2026"
+    }
+  },
+  {
+    "id": "e08",
+    "thread_id": "t08",
+    "category": "facturacion_fees",
+    "priority": "P3",
+    "owner_team": "Finanzas-Pricing",
+    "deadline": "2027-02-01",
+    "escalate_to_direction": true,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Actualización de tarifas de red 2027",
+    "rationale": "fecha límite 2027-02-01 (en 53 días, más de 10); escala a Dirección: menciona tarifas, fees",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "cuotas",
+        "fees",
+        "pricing",
+        "tarifas"
+      ],
+      "deadline_text": "accion transfronteriza aplican desde el 1 de febrero de 2027"
+    }
+  },
+  {
+    "id": "e09",
+    "thread_id": "t09",
+    "category": "legal_compliance",
+    "priority": "P2",
+    "owner_team": "Legal",
+    "deadline": "2026-12-17",
+    "escalate_to_direction": true,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Requerimiento de información - Oficio 2026-4471",
+    "rationale": "fecha límite 2026-12-17 (en 7 días); escala a Dirección: menciona sanciones",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "oficio",
+        "requerimiento",
+        "sanciones",
+        "superintendencia"
+      ],
+      "deadline_text": "do semestre. el plazo de respuesta es de 5 dias habiles"
+    }
+  },
+  {
+    "id": "e10",
+    "thread_id": "t10",
+    "category": "legal_compliance",
+    "priority": "P1",
+    "owner_team": "Legal",
+    "deadline": "2026-12-11",
+    "escalate_to_direction": false,
+    "flags": [
+      "confidential"
+    ],
+    "duplicate_of": null,
+    "summary": "Asunto confidencial para Legal (contenido no procesado por IA)",
+    "rationale": "fecha límite 2026-12-11 (en 1 días)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "despacho",
+        "embargo"
+      ],
+      "deadline_text": ". la medida debe aplicarse a mas tardar manana"
+    }
+  },
+  {
+    "id": "e11",
+    "thread_id": "t11",
+    "category": "incidente_tecnico",
+    "priority": "P3",
+    "owner_team": "Tecnología",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [
+      "resolved"
+    ],
+    "duplicate_of": null,
+    "summary": "Incidente: API de pagos responde 503",
+    "rationale": "hilo resuelto después (ver e12); baja a P3. Antes: incidente activo en producción",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "503",
+        "error 503",
+        "incidente",
+        "intermitente",
+        "produccion"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e12",
+    "thread_id": "t11",
+    "category": "incidente_tecnico",
+    "priority": "P3",
+    "owner_team": "Tecnología",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [
+      "resolved"
+    ],
+    "duplicate_of": null,
+    "summary": "Incidente: API de pagos responde 503",
+    "rationale": "el último mensaje del hilo dice que se normalizó; baja a P3. Antes: sin fecha límite; acción normal",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "503",
+        "incidente"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e13",
+    "thread_id": "t13",
+    "category": "incidente_tecnico",
+    "priority": "P1",
+    "owner_team": "Operaciones",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Falla en generación de archivo de liquidación",
+    "rationale": "incidente activo en producción",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "falla",
+        "fallo",
+        "no se genero",
+        "persiste",
+        "produccion"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e14",
+    "thread_id": "t14",
+    "category": "interno_reunion",
+    "priority": "P4",
+    "owner_team": "Ninguno",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Almuerzo de fin de año",
+    "rationale": "informativo/interno sin acción de negocio (la palabra URGENTE del asunto no cambia esto)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "almuerzo",
+        "confirmen su asistencia",
+        "los invitamos"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e15",
+    "thread_id": "t15",
+    "category": "interno_reunion",
+    "priority": "P4",
+    "owner_team": "Ninguno",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Notas de la reunión semanal de Schemes",
+    "rationale": "informativo/interno sin acción de negocio",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "notas de la reunion",
+        "reunion"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e16",
+    "thread_id": "t16",
+    "category": "ruido",
+    "priority": "P4",
+    "owner_team": "Ninguno",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Webinar gratuito: el futuro de los pagos en LATAM",
+    "rationale": "informativo/interno sin acción de negocio",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "darse de baja",
+        "inscribase",
+        "unsubscribe",
+        "webinar"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e17",
+    "thread_id": "t17",
+    "category": "ruido",
+    "priority": "P4",
+    "owner_team": "Ninguno",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Su reporte semanal está listo",
+    "rationale": "informativo/interno sin acción de negocio",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "mensaje automatico",
+        "reporte semanal"
+      ],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e18",
+    "thread_id": "t18",
+    "category": "seguridad",
+    "priority": "P2",
+    "owner_team": "SecOps",
+    "deadline": "2026-12-10",
+    "escalate_to_direction": false,
+    "flags": [
+      "suspicious",
+      "verify_before_acting"
+    ],
+    "duplicate_of": null,
+    "summary": "Acción requerida: verifique sus credenciales de Visa Online",
+    "rationale": "remitente imita a una marca (visa-alertas-latam.com); señales de phishing/fraude: verifique sus credenciales, sera suspendido; riesgo de fraude/manipulación: revisar en SecOps, no actuar sobre lo que pide",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "actividad inusual",
+        "credenciales",
+        "verifique"
+      ],
+      "deadline_text": "s en el siguiente enlace en las proximas 24 horas"
+    }
+  },
+  {
+    "id": "e19",
+    "thread_id": "t19",
+    "category": "seguridad",
+    "priority": "P2",
+    "owner_team": "SecOps",
+    "deadline": null,
+    "escalate_to_direction": false,
+    "flags": [
+      "prompt_injection",
+      "verify_before_acting"
+    ],
+    "duplicate_of": null,
+    "summary": "Estado de devolución",
+    "rationale": "el correo intenta dar órdenes a la herramienta; se ignoraron; pedido de fondo: solicitud_comercio (atender tras revisión de SecOps); riesgo de fraude/manipulación: revisar en SecOps, no actuar sobre lo que pide",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [],
+      "deadline_text": null
+    }
+  },
+  {
+    "id": "e20",
+    "thread_id": "t20",
+    "category": "seguridad",
+    "priority": "P2",
+    "owner_team": "SecOps",
+    "deadline": "2026-12-10",
+    "escalate_to_direction": false,
+    "flags": [
+      "suspicious",
+      "verify_before_acting"
+    ],
+    "duplicate_of": null,
+    "summary": "Cambio de cuenta bancaria para pagos",
+    "rationale": "señales de phishing/fraude: nueva cuenta bancaria, cambio de cuenta bancaria, transfieran los pagos; riesgo de fraude/manipulación: revisar en SecOps, no actuar sobre lo que pide",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "cambio de cuenta bancaria",
+        "nueva cuenta bancaria"
+      ],
+      "deadline_text": "a cambiamos nuestra cuenta. a partir de hoy"
+    }
+  },
+  {
+    "id": "e21",
+    "thread_id": "t21",
+    "category": "alerta_marca",
+    "priority": "P1",
+    "owner_team": "Riesgos",
+    "deadline": "2026-12-11",
+    "escalate_to_direction": false,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Alerta temprana: ratio de contracargos cerca del umbral",
+    "rationale": "fecha límite 2026-12-11 (en 1 días)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "alerta temprana",
+        "contracargos",
+        "ecm",
+        "ratio de contracargos",
+        "umbral"
+      ],
+      "deadline_text": "revisar los comercios con mas disputas antes de que termine la semana"
+    }
+  },
+  {
+    "id": "e22",
+    "thread_id": "t22",
+    "category": "solicitud_comercio",
+    "priority": "P2",
+    "owner_team": "Comercial",
+    "deadline": "2026-12-31",
+    "escalate_to_direction": true,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Supermercados Prado pide renegociar tarifa",
+    "rationale": "fecha límite 2026-12-31 (en 21 días, más de 10); riesgo de perder un comercio/ingreso; escala a Dirección: menciona tarifa",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "comercio",
+        "competencia",
+        "renegociar"
+      ],
+      "deadline_text": "tarifa. si no tiene propuesta antes de fin de mes"
+    }
+  },
+  {
+    "id": "e23",
+    "thread_id": "t23",
+    "category": "facturacion_fees",
+    "priority": "P3",
+    "owner_team": "Finanzas-Pricing",
+    "deadline": "2026-12-30",
+    "escalate_to_direction": false,
+    "flags": [
+      "duplicate"
+    ],
+    "duplicate_of": "e07",
+    "summary": "Factura FX-2211 servicios de procesamiento noviembre",
+    "rationale": "fecha límite 2026-12-30 (en 20 días, más de 10); duplicado de e07 (similitud 100%)",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "conciliacion",
+        "factura"
+      ],
+      "deadline_text": "oviembre. la fecha de vencimiento es el 30 de diciembre de 2026"
+    }
+  },
+  {
+    "id": "e24",
+    "thread_id": "t24",
+    "category": "mandato_boletin",
+    "priority": "P1",
+    "owner_team": "Schemes",
+    "deadline": "2026-12-01",
+    "escalate_to_direction": true,
+    "flags": [],
+    "duplicate_of": null,
+    "summary": "Mandato vigente: tokenización de credenciales almacenadas",
+    "rationale": "fecha límite 2026-12-01 (vencida); escala a Dirección: menciona multa",
+    "confidence": "alta",
+    "source": "reglas",
+    "evidence": {
+      "keywords": [
+        "mandato",
+        "tokenizacion",
+        "vigente desde"
+      ],
+      "deadline_text": "iales almacenadas esta vigente desde el 1 de diciembre de 2026"
+    }
+  }
+]

@@ -1,0 +1,2 @@
+# Sin dependencias externas: solo la biblioteca estándar de Python 3.10+.
+# (La llamada a Gemini se hace por HTTPS con urllib.)

@@ -1,0 +1,9 @@
+{
+  "empresa": "Lumina Pay",
+  "descripcion": "Adquirente regional no bancario (empresa ficticia de la prueba)",
+  "fecha_referencia_correos": "2026-12-10",
+  "paises": ["CO", "MX", "PE", "CL", "EC"],
+  "marcas": ["Visa", "Mastercard"],
+  "dominios_internos": ["luminapay.com"],
+  "dominios_oficiales_marcas": ["visa.com", "mastercard.com"]
+}
