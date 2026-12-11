@@ -4,25 +4,8 @@
 
 | Herramienta | Para qué |
 |---|---|
-| Claude (Claude Code, aplicación de escritorio) | Leer el PDF de la prueba, proponer el diseño, generar y depurar el código, los datos ficticios y la documentación |
 | ChatGPT | Preparación previa: entender el negocio de adquirencia, Visa, Mastercard y los mandatos |
 | Gemini API (Google AI Studio) | Modelo que usa la herramienta mientras corre: resume cada correo, propone el siguiente paso, da su propia opinión del tipo de correo, escribe el resumen del día y los borradores de respuesta |
-
-## Qué hizo la IA y qué hice yo
-
-| Parte | IA | Yo (Diego) |
-|---|---|---|
-| Elegir la pista | Comparó A y B | Elegí la B porque es el problema que el evaluador dijo tener hoy y se puede resolver de forma confiable con reglas más IA |
-| Arquitectura "las reglas deciden, la IA ayuda" | La propuso y la implementó | La validé contra la rúbrica: reproducible, no inventa y resiste órdenes escondidas |
-| Datos ficticios (24 correos y 6 no vistos) | Los redactó con casos difíciles | Definí qué casos debían estar: repetido, conversación resuelta, "URGENTE" falso, estafa, orden escondida, confidencial y fechas suaves |
-| Etiquetas de calibración | Propuso etiquetas | Las acordamos según la taxonomía; quedan documentadas como propias |
-| Ajustes con correos no vistos | Corrigió "fines" en inglés, conversaciones aún abiertas y plazos como "necesitan respuesta el martes" | Detecté y prioricé esos fallos |
-| Explicación sencilla y pruebas con citas | Las implementó | Pedí que se entendiera como para un niño, porque el público no es técnico |
-| Lectura del correo en solo lectura, importador y anonimizador | Los implementó con `readonly=True` y `BODY.PEEK[]` | Definí la regla: nada personal en GitHub ni en servicios externos |
-| Tablero, Excel y reporte ejecutivo | Los diseñó con estilo inspirado en Kushki | Elegí la referencia visual, pedí quitar emojis y esquinas redondeadas, y títulos claros en español |
-| Uso visible de Gemini | Lo integró en cinco tareas | Pedí que se demostrara el uso real de la IA |
-| 24 pruebas automáticas | Las escribió | Revisé que cubrieran los riesgos de la rúbrica |
-| README y one-pager | Los redactó | Revisé y dejé explícito lo que no se alcanzó |
 
 ## Prompts que usa la herramienta con Gemini (`triage/llm.py`)
 
