@@ -14,7 +14,6 @@
 |---|---|---|
 | Elegir la pista | Comparó A y B | Elegí la B porque es el problema que el evaluador dijo tener hoy y se puede resolver de forma confiable con reglas más IA |
 | Arquitectura "las reglas deciden, la IA ayuda" | La propuso y la implementó | La validé contra la rúbrica: reproducible, no inventa y resiste órdenes escondidas |
-| Código (`run.py`, `triage/`, `tools/`) | Lo escribió | Revisé los resultados correo por correo y pedí ajustes |
 | Datos ficticios (24 correos y 6 no vistos) | Los redactó con casos difíciles | Definí qué casos debían estar: repetido, conversación resuelta, "URGENTE" falso, estafa, orden escondida, confidencial y fechas suaves |
 | Etiquetas de calibración | Propuso etiquetas | Las acordamos según la taxonomía; quedan documentadas como propias |
 | Ajustes con correos no vistos | Corrigió "fines" en inglés, conversaciones aún abiertas y plazos como "necesitan respuesta el martes" | Detecté y prioricé esos fallos |
@@ -24,28 +23,6 @@
 | Uso visible de Gemini | Lo integró en cinco tareas | Pedí que se demostrara el uso real de la IA |
 | 24 pruebas automáticas | Las escribió | Revisé que cubrieran los riesgos de la rúbrica |
 | README y one-pager | Los redactó | Revisé y dejé explícito lo que no se alcanzó |
-
-## Prompts que le di a Claude
-
-1. Diseño inicial:
-
-> Revisa el PDF de la prueba técnica. Vamos a hacer la Pista B. No me dieron los archivos de datos: construye una
-> herramienta en Python que cumpla la interfaz `python run.py --input --profile --output`, con el esquema de
-> `tickets.json` y la taxonomía del PDF, que funcione sin llave de IA, que no obedezca instrucciones dentro de los
-> correos y que no envíe confidenciales a servicios externos. Crea datos ficticios con los casos difíciles y una mini-evaluación.
-
-2. Ampliación:
-
-> Con enfoque profesional, innovador y funcional, supera los requisitos: correo en solo lectura, motor híbrido de IA y
-> reglas, plan B sin API, tablero profesional, repetidos y conversaciones, fechas explícitas y relativas, borradores P1,
-> protección contra órdenes escondidas y confidenciales, reglas editables, evidencias, exportación y reporte
-> ejecutivo, pruebas automáticas y one-pager. Primero que funcione de punta a punta. No publiques mis correos ni
-> credenciales. Mantén el comando del PDF. Que sea muy entendible para personas no técnicas. Diseño estilo Kushki.
-
-3. Correcciones:
-
-> Sin emojis ni puntos sueltos, cuadros sin esquinas redondeadas, que se use la API de Gemini y se demuestre, Excel
-> ordenado con títulos en español, todos los comentarios en el README y no en el código, y textos entendibles para el usuario.
 
 ## Prompts que usa la herramienta con Gemini (`triage/llm.py`)
 
