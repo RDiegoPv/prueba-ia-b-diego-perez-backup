@@ -253,6 +253,10 @@ ninguna señal, el correo queda marcado para revisión humana.
 - **Modelo de respaldo.** Si se agota la cuota diaria del modelo principal (`gemini-flash-latest`), la herramienta pasa
   sola a `gemini-flash-lite-latest`, que tiene su propia cuota.
 - **Tope por corrida** (`--max-llamadas`, 20 por defecto) para no gastar de más.
+- **Espera corta en la prueba en vivo.** En `run.py` cada consulta espera hasta 2 minutos y se reintenta hasta 3 veces,
+  porque es un proceso por lote. En el tablero en vivo una persona está mirando la pantalla, así que cada consulta espera
+  como máximo 30 segundos y se reintenta una sola vez. Si Gemini tarda más, el resultado sale con las reglas (y el
+  borrador con la plantilla base) y la página lo dice.
 - **Plan B.** Si no hay llave, se acaba la cuota o no hay internet, la herramienta termina el trabajo solo con reglas y
   lo dice claramente en la terminal, el tablero y los reportes.
 - **Temperatura 0** y respuesta en JSON validada: la categoría debe estar en la taxonomía, cada respuesta debe traer el

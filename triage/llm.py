@@ -41,7 +41,9 @@ def _plano(texto, maximo):
 
 
 class ClienteIA:
-    def __init__(self, ruta_cache, max_llamadas=20, desactivar=False):
+    def __init__(self, ruta_cache, max_llamadas=20, desactivar=False, espera=120, pausas=(15, 30, 45)):
+        self.espera = espera
+        self.pausas = pausas
         self.key = os.environ.get("GEMINI_API_KEY", "").strip()
         self.modelo = os.environ.get("GEMINI_MODEL", "gemini-flash-latest").strip()
         self.respaldo = os.environ.get("GEMINI_MODEL_RESPALDO", "gemini-flash-lite-latest").strip()
@@ -178,13 +180,13 @@ class ClienteIA:
             "contents": [{"role": "user", "parts": [{"text": texto}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": tokens},
         }
-        for intento in range(4):
+        for intento in range(len(self.pausas) + 1):
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.modelo}:generateContent"
             req = urllib.request.Request(url, data=json.dumps(cuerpo).encode("utf-8"), method="POST",
                                          headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
             try:
                 self.llamadas += 1
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with urllib.request.urlopen(req, timeout=self.espera) as r:
                     resp = json.loads(r.read().decode("utf-8"))
                 partes = resp["candidates"][0]["content"]["parts"]
                 datos = json.loads("".join(p.get("text", "") for p in partes if not p.get("thought")))
@@ -197,8 +199,8 @@ class ClienteIA:
                     self.ultimo_error = f"cuota diaria agotada en {self.modelo}, se pasó a {self.respaldo}"
                     self.modelo = self.respaldo
                     continue
-                if e.code in (429, 500, 503) and intento < 3:
-                    time.sleep(15 * (intento + 1))
+                if e.code in (429, 500, 503) and intento < len(self.pausas):
+                    time.sleep(self.pausas[intento])
                     continue
                 self.errores += 1
                 self.ultimo_error = "cuota gratuita agotada" if e.code == 429 else f"error {e.code}"
@@ -206,7 +208,7 @@ class ClienteIA:
                     self.activo = False
                 return None
             except (KeyError, IndexError, ValueError):
-                if intento < 2:
+                if intento < min(2, len(self.pausas)):
                     continue
                 self.errores += 1
                 self.ultimo_error = "respuesta incompleta"

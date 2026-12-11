@@ -26,7 +26,7 @@
     },
     "incidente_tecnico": {
       "owner": "Tecnología",
-      "palabras": ["incidente", "caida", "error 500", "error 503", "503", "timeout", "latencia", "intermitente", "intermitencia", "no responde", "produccion", "degradacion", "no se genero", "fallo", "falla", "persiste"]
+      "palabras": ["incidente", "caida", "error 500", "error 503", "503", "timeout", "latencia", "intermitente", "intermitencia", "no responde", "produccion", "degradacion", "no se genero", "fallo", "falla", "persiste", "caido", "caidos", "caidas", "fallando", "no funciona", "ningun pago", "ninguna transaccion", "salen rechazados", "pagos rechazados", "no pasa ningun", "outage", "is down"]
     },
     "seguridad": {
       "owner": "SecOps",
@@ -53,7 +53,7 @@
 
   "riesgo_fraude": ["fraude", "fraud", "transacciones sospechosas", "cuenta comprometida"],
 
-  "incidente_activo": ["desde las", "persiste", "en curso", "no pueden", "sigue caido", "actualmente", "ongoing", "en este momento", "seguimos investigando", "aun no esta resuelto", "todavia no", "still down", "investigating"],
+  "incidente_activo": ["desde las", "persiste", "en curso", "no pueden", "sigue caido", "actualmente", "ongoing", "en este momento", "seguimos investigando", "aun no esta resuelto", "todavia no", "still down", "investigating", "desde hace", "ahora mismo", "ningun pago", "ninguna transaccion", "todos los pagos", "caida total", "estamos perdiendo", "no funciona", "right now", "all payments"],
 
   "resuelto": ["se normalizo", "normalizado", "opera con normalidad", "operando con normalidad", "restablecido", "ya quedo resuelto", "quedo resuelto", "solucionado", "back to normal", "has been resolved"],
 

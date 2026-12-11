@@ -43,7 +43,7 @@ class Analizador:
                                         "subject": asunto, "body": cuerpo}, 1)
             clf = Clasificador(self.reglas, self.perfil)
             ia = ClienteIA(os.path.join(self.salida, ".cache_ia.json"), 4,
-                           desactivar=not (self.usar_ia and datos.get("usar_ia", True)))
+                           desactivar=not (self.usar_ia and datos.get("usar_ia", True)), espera=30, pausas=(3,))
             ticket = procesar([correo], clf, ia)[0]
             ia.guardar_cache()
         caso = datos_tablero([ticket], clf.ref)[0]
