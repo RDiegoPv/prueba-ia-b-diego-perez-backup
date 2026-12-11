@@ -77,8 +77,53 @@ y los borradores de respuesta. Las decisiones de prioridad las toman reglas clar
 pip install -r requirements.txt
 ```
 
-- Opcional, para activar la IA: copie `.env.example` como `.env` y escriba su llave de Gemini en `GEMINI_API_KEY`
-  (gratis en [Google AI Studio](https://aistudio.google.com), opción "Get API key"). Sin llave, todo funciona solo con reglas.
+- Abrir la terminal **dentro de la carpeta del proyecto**. Si descargó el ZIP de GitHub, Windows suele crear una carpeta
+  dentro de otra con el mismo nombre: la correcta es la que tiene `run.py`.
+
+```bash
+cd ruta/a/prueba-ia-b-diego-perez
+```
+
+### Antes de ejecutar: la llave de Gemini (opcional, una sola vez)
+
+**Recién descargado, el proyecto no tiene llave.** El archivo donde se guarda (`.env`) nunca se sube a GitHub, para que
+nadie publique su llave por error. Hay dos caminos:
+
+- **No hacer nada.** La herramienta funciona completa solo con reglas y lo dice claramente: "Sin llave de Gemini: se
+  usaron solo reglas". Los resúmenes y borradores salen de plantillas en vez de Gemini.
+- **Activar la IA.** Se hace una sola vez por carpeta:
+
+1. Consiga una llave gratis en [Google AI Studio](https://aistudio.google.com), opción "Get API key".
+2. Cree el archivo `.env` copiando la plantilla. En Windows (PowerShell):
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   En Mac o Linux:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Abra **`.env`** (no la plantilla) con un editor de texto, por ejemplo `notepad .env` en Windows.
+4. Pegue la llave justo después del `=`, sin comillas:
+
+   ```
+   GEMINI_API_KEY=su-llave-aquí
+   ```
+
+5. Guarde y cierre. Listo: cada vez que arranque el programa, lee la llave sola desde `.env`.
+
+| Situación | Qué hacer |
+|---|---|
+| Ya puse la llave una vez | Nada. Queda guardada en `.env` para siempre |
+| Cambié la llave | Reemplácela en `.env`. Si el tablero estaba abierto, ciérrelo y ábralo otra vez: la llave solo se lee al arrancar |
+| Descargué el proyecto en otra carpeta | Esa carpeta no trae `.env`: repita los pasos 2 a 5 |
+| La página dice "Sin llave de Gemini" | Revise que el archivo se llame exactamente `.env`, que esté en la carpeta que tiene `run.py` y que la llave no esté en `.env.example` |
+
+**Importante:** la llave va siempre en `.env`, **nunca en `.env.example`**. La plantilla se sube a GitHub y debe quedar
+vacía; `.env` está excluido en `.gitignore` y no sale de su computador.
 
 ### Opción A: doble clic (la más fácil)
 
