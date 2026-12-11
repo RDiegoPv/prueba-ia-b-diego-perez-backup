@@ -113,14 +113,34 @@ nadie publique su llave por error. Hay dos caminos:
    GEMINI_API_KEY=su-llave-aquí
    ```
 
-5. Guarde y cierre. Listo: cada vez que arranque el programa, lee la llave sola desde `.env`.
+5. Guarde y cierre. Desde ahora, cada vez que arranque el programa, lee la llave sola desde `.env`.
+6. **Ejecute la herramienta después de poner la llave.** El tablero (`output/tablero.html`) es una página que se crea
+   en el momento de correr `run.py`, como una foto. Si la creó antes de poner la llave, la foto vieja seguirá diciendo
+   "Inteligencia artificial apagada" aunque la llave ya funcione. Para crearla de nuevo, ya con Gemini, use cualquiera
+   de estas dos formas:
+
+   - doble clic en `iniciar_tablero.bat` (crea la página y la abre, siempre queda actualizada), o
+   - el comando de la prueba y después el tablero:
+
+   ```bash
+   python run.py --input data/correos.jsonl --profile data/perfil_empresa.json --output output/
+   python app.py
+   ```
+
+   La terminal debe decir **"Inteligencia artificial: Gemini (...) activo"**. Si dice "Sin llave de Gemini", revise la
+   tabla de abajo.
+
+**Orden correcto:** primero la llave (pasos 1 a 5), después ejecutar (paso 6). `python app.py` solo muestra la página
+que ya existe; no la vuelve a crear.
 
 | Situación | Qué hacer |
 |---|---|
 | Ya puse la llave una vez | Nada. Queda guardada en `.env` para siempre |
-| Cambié la llave | Reemplácela en `.env`. Si el tablero estaba abierto, ciérrelo y ábralo otra vez: la llave solo se lee al arrancar |
-| Descargué el proyecto en otra carpeta | Esa carpeta no trae `.env`: repita los pasos 2 a 5 |
-| La página dice "Sin llave de Gemini" | Revise que el archivo se llame exactamente `.env`, que esté en la carpeta que tiene `run.py` y que la llave no esté en `.env.example` |
+| Puse la llave, pero la página dice "Inteligencia artificial apagada" | La página se creó antes de poner la llave. Cierre el tablero (Ctrl+C) y haga el paso 6 |
+| Cambié la llave | Reemplácela en `.env`, cierre el tablero si estaba abierto (Ctrl+C) y haga el paso 6: la llave solo se lee al arrancar |
+| Descargué el proyecto en otra carpeta | Esa carpeta no trae `.env`: repita los pasos 2 a 6 |
+| La terminal dice "Sin llave de Gemini" | Revise que el archivo se llame exactamente `.env`, que esté en la carpeta que tiene `run.py` y que la llave no esté en `.env.example` |
+| Sale "cuota agotada" | La cuota gratuita del día se acabó. La herramienta termina con reglas; vuelva a intentar al día siguiente |
 
 **Importante:** la llave va siempre en `.env`, **nunca en `.env.example`**. La plantilla se sube a GitHub y debe quedar
 vacía; `.env` está excluido en `.gitignore` y no sale de su computador.
