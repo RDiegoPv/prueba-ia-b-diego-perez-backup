@@ -219,7 +219,8 @@ class TestPuntaAPunta(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             r = subprocess.run([sys.executable, "run.py", "--input", "data/correos.jsonl", "--profile",
                                 "data/perfil_empresa.json", "--output", out, "--no-ia"],
-                               cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+                               cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                               env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             self.assertEqual(r.returncode, 0, r.stderr)
             with open(os.path.join(out, "tickets.json"), encoding="utf-8") as f:
                 tickets = json.load(f)
