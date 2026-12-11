@@ -4,6 +4,7 @@
 
 | Herramienta | Para qué |
 |---|---|
+| Claude | Asistente de apoyo durante el desarrollo: diseño, código y documentación |
 | ChatGPT | Preparación previa: entender el negocio de adquirencia, Visa, Mastercard y los mandatos |
 | Gemini API (Google AI Studio) | Modelo que usa la herramienta mientras corre: resume cada correo, propone el siguiente paso, da su propia opinión del tipo de correo, escribe el resumen del día y los borradores de respuesta |
 
